@@ -1,27 +1,89 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Product CRUD</title>
-  <link rel="stylesheet" type="text/css" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Archivo+Black&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Product CRUD</h1>
+  <div class="page">
 
-  <form id="add-product-form">
-    <h2>Add Product</h2>
-    <label for="name">Name:</label>
-    <input type="text" id="name" name="name" required>
-    <label for="price">Price:</label>
-    <input type="number" id="price" name="price" required step="0.01">
-    <button type="submit">Add</button>
-  </form>
+    <!-- ========== TOPO ========== -->
+    <header class="top">
+      <span class="chip chip-dark">» se.tup_units_data</span>
+      <span class="chip">cat.(PC_Setup)</span>
+      <span class="chip">opt.Product_CRUD</span>
+      <span class="spacer"></span>
+      <span class="roman">III</span>
+      <span class="script">Inventory</span>
+    </header>
 
-  <ul id="products"></ul>
+    <div class="title-row">
+      <h1>Product CRUD</h1>
+      <p class="registry">
+        REGISTRY: <span id="stat-count">00</span> PRODUCTS<br>
+        TOTAL VALUE: <span id="stat-total">$0</span><br>
+        STATUS: <b id="stat-status">[LOADING]</b>
+      </p>
+    </div>
+
+    <!-- ========== CONTEÚDO ========== -->
+    <main class="layout">
+
+      <!-- Formulário (Add / Update usam a mesma janela) -->
+      <form id="add-product-form" class="window form-window">
+        <div class="window-bar">
+          <span id="form-bar-label">» add.product_form</span>
+          <span class="dots"><i></i><i></i><i></i></span>
+        </div>
+
+        <div class="form-body">
+          <h2 id="form-title">Add Product</h2>
+
+          <input type="hidden" id="update-id" name="id">
+
+          <label class="field">
+            <span><em>01</em>Name</span>
+            <input type="text" id="name" name="name" placeholder="Teclado 75%" required>
+          </label>
+
+          <label class="field">
+            <span><em>02</em>Price</span>
+            <input type="number" id="price" name="price" placeholder="270.00" step="0.01" min="0" required>
+          </label>
+
+          <label class="field">
+            <span><em>03</em>Description</span>
+            <textarea id="description" name="description" rows="3" placeholder="brown, hot-swap, PBT"></textarea>
+          </label>
+
+          <p class="comment">// id: auto — supabase</p>
+
+          <button type="submit" id="form-submit" class="btn-run">&gt; Add Product_</button>
+          <button type="button" id="form-cancel" class="btn-cancel" hidden>cancel</button>
+        </div>
+      </form>
+
+      <!-- Lista de produtos -->
+      <section class="catalog">
+        <ul id="products" class="grid"></ul>
+      </section>
+    </main>
+
+    <!-- ========== RODAPÉ ========== -->
+    <footer class="bottom">
+      <p class="legal">©2026 SETUP LAB ENTERTAINMENT — ALL UNITS RESERVED. UNAUTHORIZED DUPLICATION OF THIS INVENTORY IS PROHIBITED.</p>
+      <span class="barcode" aria-hidden="true"></span>
+      <span class="chip chip-dark">//// fin.al_inv.entory_VER</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
-  <script>
-    // Call fetchProducts() when the page loads
-    window.addEventListener('load', fetchProducts);
-  </script>
 </body>
 </html>
