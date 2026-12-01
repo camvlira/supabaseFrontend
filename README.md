@@ -11,7 +11,7 @@ O IP público da instância do backend **muda toda vez que ela é parada e ligad
 Por isso, sempre que ligar as instâncias, troque o IP no início do `app.js`:
 
 ```javascript
-const BACKEND_IP = '54.145.217.179'; // <- coloque aqui o IP público ATUAL do backend
+const BACKEND_IP = 'COLOQUE_AQUI_O_IP_PUBLICO_DO_BACKEND'; // <- colocar aqui o IP público ATUAL do backend
 ```
 
 Faça essa troca **pelo GitHub** (editar o `app.js` e dar commit), e depois rode o `git pull` na instância (passo 3).
