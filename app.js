@@ -3,7 +3,7 @@
 //    Ele muda toda vez que a instância é parada e ligada de novo.
 //    Exemplo: const BACKEND_IP = '54.91.52.211';
 // =====================================================================
-const BACKEND_IP = 'COLOQUE_AQUI_O_IP_PUBLICO_DO_BACKEND';
+const BACKEND_IP = '54.145.217.179';
 
 const API_URL = `http://${BACKEND_IP}:3000/products`;
 
