@@ -1,4 +1,11 @@
-const API_URL = 'http://54.91.52.211:3000/products';
+// =====================================================================
+//    Coloque o IP público da instância do BACKEND (EC2).
+//    Ele muda toda vez que a instância é parada e ligada de novo.
+//    Exemplo: const BACKEND_IP = '54.91.52.211';
+// =====================================================================
+const BACKEND_IP = 'COLOQUE_AQUI_O_IP_PUBLICO_DO_BACKEND';
+
+const API_URL = `http://${BACKEND_IP}:3000/products`;
 
 const productList = document.querySelector('#products');
 const productForm = document.querySelector('#add-product-form');
