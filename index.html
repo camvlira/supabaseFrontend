@@ -70,6 +70,12 @@
 
       <!-- Lista de produtos -->
       <section class="catalog">
+          <form id="search-form" class="search-bar">
+    <label for="search-id">» search.by_id</label>
+    <input type="number" id="search-id" placeholder="id" min="1" step="1" required>
+    <button type="submit" class="btn-search">&gt; Search_</button>
+    <button type="button" id="search-clear" class="btn-cancel" hidden>clear</button>
+  </form>
         <ul id="products" class="grid"></ul>
       </section>
     </main>
