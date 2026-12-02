@@ -258,5 +258,65 @@ productForm.addEventListener('submit', async event => {
   }
 });
 
+// ---------- pesquisa por ID ----------
+const searchForm = document.querySelector('#search-form');
+const searchInput = document.querySelector('#search-id');
+const searchClear = document.querySelector('#search-clear');
+
+searchForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const id = Number(searchInput.value);
+
+  if (!Number.isInteger(id) || id <= 0) {
+    showToast('// enter a valid product ID', true);
+    return;
+  }
+
+  const searchButton = searchForm.querySelector('.btn-search');
+  searchButton.disabled = true;
+
+  try {
+    const product = await request(`${API_URL}/${id}`);
+
+    productList.innerHTML = '';
+
+    productList.appendChild(createCard(product, 0, false));
+
+    updateStats([product], 'SEARCH');
+
+    searchClear.hidden = false;
+
+  } catch (err) {
+    console.error(err);
+
+    if (err.message.includes('404')) {
+      showState(
+        'empty',
+        'NOT_FOUND',
+        `nenhum produto encontrado com o ID ${id}.`
+      );
+
+      updateStats([], 'NOT_FOUND');
+    } else {
+      showToast(`// search failed: ${err.message}`, true);
+    }
+
+    searchClear.hidden = false;
+
+  } finally {
+    searchButton.disabled = false;
+  }
+});
+
+// ---------- limpar pesquisa ----------
+
+searchClear.addEventListener('click', () => {
+  searchInput.value = '';
+  searchClear.hidden = true;
+
+  fetchProducts();
+});
+
 // carrega a lista ao abrir a página
 fetchProducts();
